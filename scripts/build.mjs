@@ -5,6 +5,6 @@ await mkdir(join(root,'dist'),{recursive:true});
 for(const name of ['index.html','site.css','public-theme.css','site.js','data.js'])await copyFile(join(root,name),join(root,'dist',name));
 for(const name of ['admin.html','admin.js','admin-theme.css'])await unlink(join(root,'dist',name)).catch(error=>{if(error.code!=='ENOENT')throw error});
 await mkdir(join(root,'dist','assets'),{recursive:true});
-for(const name of ['church-logo.jpg','congregation-worship.jpg','gathering-wide.jpg','ministry-speaker.jpg','worship-leaders.jpg','community-prayer.jpg','camp-tents.jpg','families-gathering.jpg','bible-reading.jpg','speakers-gathering.jpg','fellowship.jpg'])await copyFile(join(root,'assets',name),join(root,'dist','assets',name));
+for(const name of ['church-logo.jpg','church-logo-footer.png','congregation-worship.jpg','gathering-wide.jpg','ministry-speaker.jpg','worship-leaders.jpg','community-prayer.jpg','camp-tents.jpg','families-gathering.jpg','bible-reading.jpg','speakers-gathering.jpg','fellowship.jpg'])await copyFile(join(root,'assets',name),join(root,'dist','assets',name));
 await unlink(join(root,'dist','assets','welcome.jpg')).catch(error=>{if(error.code!=='ENOENT')throw error});
 console.log('Public website built in dist/');
