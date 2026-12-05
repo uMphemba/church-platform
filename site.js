@@ -32,9 +32,9 @@ function nextStep(kicker,title,copy,path,label){return `<section class="next-ste
 
 function shell(content){
   const settings=data.settings;
-  const brand=`<img class="brand-logo" src="assets/church-logo.jpg" alt="" width="720" height="731"><span class="brand-text"><strong>${e(settings.name)}</strong><small>Revelation 14:6 · Faith, hope & service</small></span>`;
+  const brand=`<img class="brand-logo" src="assets/church-logo.jpg" alt="" width="720" height="731"><span class="brand-text"><strong>${e(settings.name)}</strong><small class="brand-tagline">Revelation 14:6 · Faith, hope & service</small><small class="brand-verse">Revelation 14:6</small></span>`;
   return `<a class="skip" href="#main">Skip to content</a>
-  <header class="site-header"><div class="container nav-wrap">${link('/',brand,'brand')}<button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button><nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">${nav.map(([path,label])=>link(path,label,route===path?'active':'')).join('')}${link('/visit','Plan Your Visit','nav-cta')}</nav></div></header>
+  <header class="site-header"><div class="container nav-wrap">${link('/',brand,'brand')}<button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span class="menu-label" aria-hidden="true">Menu</span></button><nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">${nav.map(([path,label])=>link(path,label,route===path?'active':'')).join('')}${link('/visit','Plan Your Visit','nav-cta')}</nav></div></header>
   <main id="main">${content}</main>
   <footer class="site-footer"><div class="container footer-top"><div class="footer-intro"><div class="footer-brand"><span class="footer-logo-cutout" role="img" aria-label="African Seventh Day Adventist Church logo, Revelation 14:6"><img src="assets/church-logo-footer.png" alt="" width="1536" height="1536" loading="lazy" decoding="async"></span><span class="brand-text"><strong>${e(settings.name)}</strong><small>Revelation 14:6</small></span></div><p>Faith in Jesus Christ. Hope for tomorrow. Service to our communities.</p>${link('/visit','Plan a visit','text-link')}</div><div><h3>Discover</h3>${[['/about','Our story'],['/beliefs','What we believe'],['/leadership','Leadership'],['/ministries','Ministries'],['/news','News']].map(([path,label])=>link(path,label)).join('')}</div><div><h3>Connect</h3>${[['/visit','Plan your visit'],['/sermons','Sermons'],['/events','Events'],['/prayer','Prayer'],['/contact','Contact us']].map(([path,label])=>link(path,label)).join('')}</div><div><h3>Stay close</h3><p>Explore worship, learning and the ways faith comes alive in community.</p>${settings.service?`<p>${e(settings.service)}</p>`:''}${settings.location?`<p>${e(settings.location)}</p>`:''}${link('/giving','Giving information')}${link('/privacy','Privacy policy')}</div></div><div class="container footer-bottom"><span>© ${new Date().getFullYear()} ${e(settings.name)}</span><div><span>Revelation 14:6</span>${link('/contact','Contact')}${link('/privacy','Privacy')}</div></div></footer>`;
 }
@@ -80,7 +80,7 @@ function editorialPage(id){
   };
   const leadTitles={about:'A faith lived together.',beliefs:'Hope at the heart of our faith.',leadership:'Serving with purpose.',visit:'A place to pause and belong.',giving:'Generosity in action.',privacy:'Respecting your trust.'};
   const endings={about:['KEEP EXPLORING','Discover what shapes us.','The beliefs behind our worship and service are rooted in Scripture.','/beliefs','Explore our beliefs'],beliefs:['FAITH IN PRACTICE','See faith in action.','Learn how shared convictions can shape care for our communities.','/ministries','Explore ministries'],leadership:['LIFE TOGETHER','Every gift has a place.','Leadership serves a wider community of people who worship, learn and care for one another.','/ministries','See our ministries'],visit:['FIND YOUR PLACE','Your first visit can be simple.','Explore the stories, learn about our faith and connect when you are ready.','/about','Get to know us'],giving:['STORIES OF SERVICE','See the work of community.','Read published stories about youth, learning and practical care.','/news','Read our stories'],privacy:['QUESTIONS & CARE','Stay informed.','If you have questions about the information on this site, use the contact page for the latest available details.','/contact','Contact us']};
-  return pageHero('A.S.D.A. · DISCOVER',page.title,page.summary)+`<section class="section editorial-section"><div class="container reading-layout">${pageAside(id)}<div class="reading-content"><h2>${e(leadTitles[id]||page.summary)}</h2><p>${e(page.body)}</p>${extras[id]||''}</div></div></section>`+nextStep(...endings[id]);
+  return pageHero('A.S.D.A. · DISCOVER',page.title,page.summary)+`<section class="section editorial-section"><div class="container reading-layout"><div class="reading-content"><h2>${e(leadTitles[id]||page.summary)}</h2><p>${e(page.body)}</p>${extras[id]||''}</div>${pageAside(id)}</div></section>`+nextStep(...endings[id]);
 }
 function sermons(){
   const params=new URLSearchParams(location.hash.split('?')[1]||''),query=params.get('q')||'',category=params.get('category')||'All';
@@ -105,6 +105,7 @@ function contactPage(prayer){
 }
 function notFound(){return pageHero('404','Page not found','The page you were looking for is unavailable.')+`<div class="container section">${link('/','Return home','button button-dark')}</div>`}
 function render(){
+  document.body.classList.remove('nav-open');
   data=getData();let raw='/';try{raw=decodeURIComponent(location.hash.slice(1)||'/').split('?')[0]}catch{}
   route=raw;const parts=raw.split('/').filter(Boolean);
   const content=parts.length===0?home():parts[0]==='sermons'?(parts[1]?sermonDetail(parts[1]):sermons()):parts[0]==='events'?(parts[1]?eventDetail(parts[1]):events()):parts[0]==='ministries'?ministries():parts[0]==='news'?news():parts[0]==='contact'||parts[0]==='prayer'?contactPage(parts[0]==='prayer'):data.pages.some(page=>page.id===parts[0])?editorialPage(parts[0]):notFound();
@@ -112,10 +113,11 @@ function render(){
 }
 function wire(){
   const menu=document.querySelector('.menu-button'),navEl=document.querySelector('.primary-nav');
-  menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));menu.setAttribute('aria-label',open?'Open navigation':'Close navigation');navEl.classList.toggle('open',!open)});
+  menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');menu.querySelector('.menu-label').textContent=open?'Close':'Menu';navEl.classList.toggle('open',open);document.body.classList.toggle('nav-open',open)});
   document.querySelector('#sermon-search')?.addEventListener('submit',event=>{event.preventDefault();const values=new FormData(event.currentTarget);location.hash='/sermons?'+new URLSearchParams({q:values.get('q'),category:values.get('category')});render()});
   document.querySelector('#event-filter')?.addEventListener('submit',event=>{event.preventDefault();const values=new FormData(event.currentTarget);location.hash='/events?'+new URLSearchParams({category:values.get('category')});render()});
 }
 window.addEventListener('hashchange',render);
 window.addEventListener('content-update',render);
+window.addEventListener('keydown',event=>{if(event.key==='Escape'){const menu=document.querySelector('.menu-button');if(menu?.getAttribute('aria-expanded')==='true'){menu.click();menu.focus()}}});
 render();
