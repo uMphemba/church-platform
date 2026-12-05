@@ -370,6 +370,6 @@ body{overflow-x:hidden;color:#123b60}
 
 /* Transparent logo: white lettering remains readable against the navy footer. */
 .footer-logo-cutout{position:relative;display:block;flex:none;width:88px;aspect-ratio:1}
-.footer-logo-cutout::before{content:'';position:absolute;inset:0;background:url('assets/church-logo-footer.png') center/contain no-repeat;filter:brightness(0) invert(1);opacity:.9}
-.footer-logo-cutout img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;clip-path:inset(13% 3% 15% 3%)}
+.footer-logo-cutout::before{content:'';position:absolute;inset:0;background:url('assets/church-logo-footer.png') center/contain no-repeat;filter:brightness(0) invert(1)}
+.footer-logo-cutout img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;clip-path:circle(40% at 50% 50%)}
 @media(max-width:600px){.footer-logo-cutout{width:76px}}
