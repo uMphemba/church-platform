@@ -1,17 +1,18 @@
 {
   "expo": {
-    "name": "Church prototype",
-    "slug": "church-prototype",
-    "scheme": "churchprototype",
+    "name": "A.S.D.A. app preview",
+    "slug": "asda-church-prototype",
+    "scheme": "asdachurchprototype",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "icon": "./assets/church-icon.png",
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#183b35"
+        "backgroundColor": "#003070"
       }
     },
     "plugins": [

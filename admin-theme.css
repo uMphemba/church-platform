@@ -1,0 +1,22 @@
+:root{--green:#003070;--green2:#0b4d80;--cream:#f7fafc;--paper:#fff;--ink:#0c2f5a;--muted:#526c7d;--line:#d9e5ef;--accent:#008b37}
+.admin-body{background:#f4f8fb}
+.admin-sidebar{background:#003070}
+.admin-logo{font:600 1.16rem/1.25 var(--font);padding:0 11px}
+.admin-logo-mark{display:block;width:70px;height:70px;position:relative;overflow:hidden;border-radius:50%;background:#fff;margin-bottom:17px}
+.admin-church-logo{position:static;display:block;width:108px;height:auto;aspect-ratio:720/731;max-width:100%;margin-bottom:17px;object-fit:contain;background:#fff}
+.admin-logo small{color:#d7e8f3}
+.admin-nav a{color:#d9e9f7;border-left:3px solid transparent}
+.admin-nav a:hover,.admin-nav a.active{background:#0b4d80;color:#fff;border-left-color:#19b65c}
+.admin-sidebar .side-note{color:#d4e3ef}
+.admin-top{border-bottom-color:#d9e5ef}
+.admin-top a,.data-table a{color:#003d7a}
+.admin-card,.admin-panel{border-color:#dce7ef}
+.admin-kicker{color:#007934}
+.admin-button{background:#003070;border-color:#003070}
+.admin-button.secondary{color:#003070;background:#fff}
+.admin-button:hover{background:#00558e;border-color:#00558e}
+.badge{background:#e7f5e9;color:#006b2e}
+.badge.draft{background:#e9f0f8;color:#244f79}
+.admin-feedback{background:#e5f4e9;color:#006b2e}
+.notice{background:#eef8f1;border-left-color:#008b37;color:#24513a}
+.preview-box{background:#f7fbfd}
