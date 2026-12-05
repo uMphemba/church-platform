@@ -32,7 +32,7 @@ function nextStep(kicker,title,copy,path,label){return `<section class="next-ste
 
 function shell(content){
   const settings=data.settings;
-  const brand=`<img class="brand-logo" src="assets/church-logo.jpg" alt="" width="720" height="731"><span class="brand-text"><strong>${e(settings.name)}</strong><small class="brand-tagline">Revelation 14:6 · Faith, hope & service</small><small class="brand-verse">Revelation 14:6</small></span>`;
+  const brand=`<img class="brand-logo" src="assets/church-logo.jpg" alt="" width="720" height="731"><span class="brand-text"><strong>${e(settings.name)}</strong><small class="brand-verse">Revelation 14:6</small></span>`;
   return `<a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="container nav-wrap">${link('/',brand,'brand')}<button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-nav"><span class="menu-label" aria-hidden="true">Menu</span></button><nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">${nav.map(([path,label])=>link(path,label,route===path?'active':'')).join('')}${link('/visit','Plan Your Visit','nav-cta')}</nav></div></header>
   <main id="main">${content}</main>
