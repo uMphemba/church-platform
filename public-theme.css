@@ -362,3 +362,8 @@ body{overflow-x:hidden;color:#123b60}
 .footer-brand .brand-text strong{font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.25;letter-spacing:-.02em}
 .footer-brand .brand-text small{font-size:.68rem;letter-spacing:.12em;color:#c9dce9}
 @media(min-width:851px) and (max-width:1100px){.footer-top{grid-template-columns:minmax(225px,1.5fr) repeat(3,minmax(0,1fr));gap:clamp(20px,2.5vw,32px)}.footer-top>div:last-child{grid-column:auto}.footer-top>div:last-child p{max-width:220px}}
+
+/* Keep the complete logo present while letting it sit quietly with the footer text. */
+.footer-brand{align-items:center;gap:14px}
+.footer-brand .brand-logo{width:82px;max-width:82px;height:auto;flex:none;opacity:.72;filter:brightness(.88) saturate(.85);border-radius:2px}
+@media(max-width:600px){.footer-brand .brand-logo{width:76px;max-width:76px}}
